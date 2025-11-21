@@ -88,12 +88,14 @@ passport.deserializeUser(User.deserializeUser());
 //     res.send("Hi,I am root");
 // });
 
-app.use((req,res,next)=>{
+app.use((req, res, next) => {
+    console.log(req.user);  // Check if user is logged in
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
-    res.locals.currUser = req.user;
+    res.locals.currUser = req.user; 
     next();
 });
+
 
 // app.get("/demouser" ,async(req,res)=>{
 //     let fakeUser = new User({
@@ -110,6 +112,9 @@ app.use((req,res,next)=>{
 app.use("/listings" , listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/", userRouter);
+
+
+
 
 
 app.all("*" ,(req, res , next) =>{
